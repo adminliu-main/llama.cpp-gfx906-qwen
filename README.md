@@ -8,12 +8,12 @@ llama.cpp optimized for 32 GB AMD gfx906 GPUs (MI50 32GB / MI60 / Radeon Pro Veg
 
 Single Radeon Pro Vega II, ROCm 6.2.4, tokens/s, upstream → this repo:
 
-| Model | Prefill pp2048 | Decode tg128 |
-|---|---|---|
-| Qwen3.5-35B-A3B Q4_K_M | 1424 → 2363 | 91 → 153 |
-| Qwen3.6-35B-A3B UD-Q4_K_XL | 1417 → 2498 | 85 → 132 |
-| Qwen4-35B-A3B UD-Q4_K_XL | 1150 → 2198 | 63 → 97 |
-| Qwen4-35B-A3B UD-Q4_K_XL, re-quantized (see below) | — → 2192 | — → 113 |
+| Model | Prefill pp512 | Prefill pp2048 | Decode tg128 |
+|---|---|---|---|
+| Qwen3.5-35B-A3B Q4_K_M | 1425 → 1954 | 1424 → 2363 | 91 → 153 |
+| Qwen3.6-35B-A3B UD-Q4_K_XL | 1435 → 2006 | 1417 → 2498 | 85 → 132 |
+| Qwen4-35B-A3B UD-Q4_K_XL | 1152 → 1748 | 1150 → 2198 | 63 → 97 |
+| Qwen4-35B-A3B UD-Q4_K_XL, re-quantized (see below) | — → 1735 | — → 2192 | — → 113 |
 
 Similar gains at 8k context depth. Perplexity unchanged within noise.
 
@@ -70,12 +70,12 @@ MIT, same as llama.cpp.
 
 单张 Radeon Pro Vega II，ROCm 6.2.4，token/s，上游 → 本仓库：
 
-| 模型 | 读入 pp2048 | 生成 tg128 |
-|---|---|---|
-| Qwen3.5-35B-A3B Q4_K_M | 1424 → 2363 | 91 → 153 |
-| Qwen3.6-35B-A3B UD-Q4_K_XL | 1417 → 2498 | 85 → 132 |
-| Qwen4-35B-A3B UD-Q4_K_XL | 1150 → 2198 | 63 → 97 |
-| Qwen4-35B-A3B UD-Q4_K_XL，重量化（见下文） | — → 2192 | — → 113 |
+| 模型 | 读入 pp512 | 读入 pp2048 | 生成 tg128 |
+|---|---|---|---|
+| Qwen3.5-35B-A3B Q4_K_M | 1425 → 1954 | 1424 → 2363 | 91 → 153 |
+| Qwen3.6-35B-A3B UD-Q4_K_XL | 1435 → 2006 | 1417 → 2498 | 85 → 132 |
+| Qwen4-35B-A3B UD-Q4_K_XL | 1152 → 1748 | 1150 → 2198 | 63 → 97 |
+| Qwen4-35B-A3B UD-Q4_K_XL，重量化（见下文） | — → 1735 | — → 2192 | — → 113 |
 
 已有 8k 上下文时提升差不多。PPL 在误差范围内不变。
 
